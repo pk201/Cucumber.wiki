@@ -1,0 +1,15 @@
+Cucumber
+
+1. What is cucumber?
+Ans.
+Cucumber is a testing framework written in BDD (Behavior Driven Development) style. Cucumber lets us define the system behavior from user’s perspective in plain English text called Gherkin. Cucumber by itself is written in Ruby programming language but it can be used to test the code written in other programming languages like JAVA etc.
+
+2. What is the difference between BDD (Behavior Driven Development) & TDD (Test Driven Development)?
+Ans.
+BDD	                                       TDD
+Behavior centered development process	       Test centered development process
+BDD tests are written in readable format       TDD tests are written using programming languages like JAVA etc  
+using Given-When-Then steps	
+BDD tests are readable by non-programmers	TDD tests are difficult to read by non-programmers
+
+3. 
