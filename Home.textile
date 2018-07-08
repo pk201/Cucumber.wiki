@@ -2,7 +2,12 @@ Cucumber
 
 1. What is cucumber?
 Ans.
-Cucumber is a testing framework written in BDD (Behavior Driven Development) style. Cucumber lets us define the system behavior from user’s perspective in plain English text called Gherkin. Cucumber by itself is written in Ruby programming language but it can be used to test the code written in other programming languages like JAVA etc.
+Cucumber is a testing framework written in BDD (Behavior Driven Development) style. Cucumber lets us define the system behavior from user’s perspective in plain English text called Gherkin. Cucumber by itself is written in Ruby programming language but it can be used to test the code written in other programming languages like JAVA etc. Advantages:
+a) Cucumber acceptance tests are written from user’s perspective
+b) Team Collaboration (Product owners, business analysts, developers, testers are all involved in writing scenarios)
+c) Code reusability
+d) Tests are written in plain-text English so people with less technical skills can also write scenarios
+e) Cucumber can be integrated with Selenium and other testing frameworks like JUnit & TestNG
 
 2. What is the difference between BDD (Behavior Driven Development) & TDD (Test Driven Development)?
 Ans.
@@ -12,4 +17,166 @@ BDD tests are written in readable format       TDD tests are written using progr
 using Given-When-Then steps	
 BDD tests are readable by non-programmers	TDD tests are difficult to read by non-programmers
 
-3. 
+3. What are the two files required to run a cucumber test?
+Ans.
+a) Feature file 
+b) Step Definition file
+
+4. What is a feature file?
+Ans.
+* Feature file is an entry point of Cucumber execution. 
+* Cucumber scenarios are written inside the feature file using a plain-text language called Gherkin.
+* It can contain a scenario or multiple scenarios.
+* All the acceptance tests are written in feature file using Given-When-Then statements.
+
+The feature file has a file extension of .feature. Eg - test.feature.
+
+5. What is the language used to write a scenario in feature file?
+Ans.
+* Gherkin is a plain-text language used to write cucumber scenario in the feature file. 
+* Gherkin is a business readable, domain-specific language used to describe the behavior of software application from user’s perspective so that its easy for non-programmers to read and collaborate.
+* The main purpose of Gherkin is automation and Automated tests.
+
+6. What are the keywords used in Feature file?
+Ans.
+Feature
+Background
+Scenario
+Scenario Outline
+Given
+When
+Then
+And
+But
+
+7.  Is it mandatory to use Given, When, Then keywords while writing scenario?
+Ans.
+No, *  can also be used to write steps in the feature file. Eg -
+Feature: Account Balance
+ 
+  Scenario: Verify Positive Balance
+    * I have $100 in my account
+    * I withdraw $50
+    * I should have $50 balance
+
+8. What is the difference between Given, When, Then steps in feature file?
+Ans.
+Given defines the context of the scenario
+When defines the actions of the scenario
+Then defines the outcome of the scenario
+
+9. Explain background in feature file
+Ans.
+Steps written under the Background keyword are executed before every scenario.
+
+For example: If you want to execute the same steps for every scenario like login to the website, you just write those common steps under the background keyword. While executing every scenario, steps written under background will be executed first. Eg -
+Feature: Account Balance
+  
+  Background:
+    Given I login to the account 
+  
+  Scenario: Verify Positive Balance
+    Given I have $100 in my account
+    When I withdraw $50
+    Then I should have $50 balance
+ 
+  Scenario: Verify Zero Balance
+    Given I have $100 in my account
+    When I withdraw $100
+    Then I should have $0 balance
+
+10.  What is a Step definition file?
+Ans.
+Step definitions file has the actual code implementation of the scenario step. Eg-
+
+Feature file:
+Feature:
+ 
+  Scenario:
+    Given verify two values 'text', 'test'
+
+Step definition file:
+Java
+
+public class Test {
+    @Given("verify two values '(.*)', '(.*)'")
+    public void verify_two_values(String arg1, String arg2)  {
+       Assert.assertEquals(arg1,arg2);
+    }
+}
+
+11. Write an example BDD test scenario
+Ans.
+Java
+
+Feature: Account Balance
+  Scenario: Verify Balance
+    Given I have $100 in my account
+    When I withdraw $50
+    Then I should have $50 balance
+
+12.  Explain Cucumber Tags
+Ans.
+Let’s say you have got many different feature files which cover all the different functionality of the application. Now there can be certain situation in the project where you like to execute just a SmokeTests or End2EndTests or may be RegressionTests. 
+One approach can be creating separate feature files for smoke tests, regression test etc.  
+But a better approach for this situation is provided by Cucumber. Cucumber provides a way to organize your scenario execution by using tags in feature file. We can define each scenario with a useful tag. Later, in the runner file, we can decide which specific tag (and so as the scenario(s)) we want Cucumber to execute. Tag starts with “@”. After “@” you can have any relevant text to define your tag like @SmokeTests just above the scenarios you like to mark. Then to target these tagged scenarios just specify the tags names in the CucumberOptions as tags = {“@SmokeTests”}. Eg -
+
+Feature: Account Balance
+ 
+  @regression
+  Scenario: Verify Zero Balance
+    Given I have $100 in my account
+    When I withdraw $100
+    Then I should have $0 balance
+
+Note: Cucumber tags are case sensitive.
+
+13. Name any two testing framework that can be integrated with Cucumber?
+Ans.
+JUnit
+TestNG
+
+14. What is CucumberOptions in TestRunner?
+Ans.
+In layman language @CucumberOptions are like property file or settings for your test. Basically @CucumberOptions enables us to do all the things that we could have done if we have used cucumber command line. Eg -
+
+package cucumberTest;
+ 
+import org.junit.runner.RunWith;
+import cucumber.api.CucumberOptions;
+import cucumber.api.junit.Cucumber;
+ 
+@RunWith(Cucumber.class)
+@CucumberOptions(
+		features = "Feature"
+		,glue={"stepDefinition"}
+		)
+ 
+public class TestRunner {
+ 
+}
+
+Following are the properties:
+
+Feature – path to feature file
+Glue – path to step definition
+dryRun – boolean value – check for missing step definition
+tags – used to group cucumber scenarios in the feature file
+strict – boolean value – fail the execution if there is a missing step
+monochrome – boolean value – display console output in a readable way
+
+15. Explain Cucumber Hooks
+Ans.
+Cucumber Hooks are blocks of code that can be used to run before and after the scenarios using @before and @after methods. It helps us eliminates the redundant code steps that we write for every scenario and also manages our code workflow. Eg -
+
+public class Hooks {
+ 
+    @Before
+    public void before(){
+        System.out.println("This will execute before every Scenario");
+    }
+    @After
+    public void after(){
+        System.out.println("This will execute after every Scenario");
+    }
+}
